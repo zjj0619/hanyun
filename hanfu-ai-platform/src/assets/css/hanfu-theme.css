@@ -1,0 +1,190 @@
+/* 汉韵云裳 - 新国风主题样式 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap');
+
+/* 全局新国风样式 */
+.hanfu-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 216, 190, 0.3) transparent;
+}
+
+.hanfu-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hanfu-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hanfu-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(184, 216, 190, 0.3);
+  border-radius: 3px;
+}
+
+.hanfu-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 216, 190, 0.5);
+}
+
+/* 卷轴效果 */
+.hanfu-scroll-container {
+  background: linear-gradient(180deg, 
+    rgba(245, 245, 240, 0.1) 0%, 
+    rgba(245, 245, 240, 0.05) 20%, 
+    rgba(245, 245, 240, 0.02) 80%, 
+    rgba(245, 245, 240, 0.1) 100%);
+  border-left: 2px solid rgba(212, 175, 55, 0.3);
+  border-right: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+/* 印章样式 */
+.hanfu-seal {
+  background: linear-gradient(135deg, #d84a33 0%, #b33726 100%);
+  color: #f5f5f0;
+  border: 2px solid #d4af37;
+  box-shadow: 0 4px 12px rgba(216, 74, 51, 0.3);
+  font-family: 'Ma Shan Zheng', cursive;
+}
+
+.hanfu-seal::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: inherit;
+}
+
+/* 水墨效果 */
+.hanfu-ink-wash {
+  background: linear-gradient(135deg, 
+    rgba(42, 42, 42, 0.1) 0%, 
+    rgba(42, 42, 42, 0.05) 50%, 
+    rgba(42, 42, 42, 0.02) 100%);
+  backdrop-filter: blur(10px);
+}
+
+.hanfu-ink-border {
+  border: 1px solid;
+  border-image: linear-gradient(45deg, 
+    rgba(42, 42, 42, 0.3), 
+    rgba(42, 42, 42, 0.1), 
+    rgba(42, 42, 42, 0.3)) 1;
+}
+
+/* 丝绸质感 */
+.hanfu-silk-texture {
+  background: linear-gradient(135deg, 
+    rgba(248, 224, 210, 0.8) 0%, 
+    rgba(248, 224, 210, 0.6) 50%, 
+    rgba(248, 224, 210, 0.8) 100%);
+  backdrop-filter: blur(5px);
+}
+
+/* 玉器光泽 */
+.hanfu-jade-glow {
+  box-shadow: 
+    0 0 20px rgba(0, 168, 107, 0.2),
+    0 0 40px rgba(0, 168, 107, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* 金边效果 */
+.hanfu-gold-border {
+  border: 2px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(45deg, #d4af37, #f8e0d2, #d4af37) border-box;
+}
+
+/* 传统纹样背景 */
+.hanfu-pattern-bg {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(184, 216, 190, 0.1) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+/* 动画关键帧 */
+@keyframes hanfuBrushStroke {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes hanfuInkSpread {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hanfuPaperFold {
+  0% {
+    transform: perspective(1000px) rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1000px) rotateX(0);
+    opacity: 1;
+  }
+}
+
+/* 实用类 */
+.hanfu-brush-animation {
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(212, 175, 55, 0.3), 
+    transparent);
+  background-size: 200% 100%;
+  animation: hanfuBrushStroke 2s linear infinite;
+}
+
+.hanfu-ink-spread {
+  animation: hanfuInkSpread 0.6s ease-out;
+}
+
+.hanfu-paper-fold {
+  animation: hanfuPaperFold 0.8s ease-out;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .hanfu-scroll-container {
+    border-left: 1px solid rgba(212, 175, 55, 0.2);
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  .hanfu-seal {
+    transform: scale(0.8);
+  }
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .hanfu-scroll-container {
+    background: linear-gradient(180deg, 
+      rgba(42, 42, 42, 0.1) 0%, 
+      rgba(42, 42, 42, 0.05) 20%, 
+      rgba(42, 42, 42, 0.02) 80%, 
+      rgba(42, 42, 42, 0.1) 100%);
+  }
+  
+  .hanfu-silk-texture {
+    background: linear-gradient(135deg, 
+      rgba(42, 42, 42, 0.8) 0%, 
+      rgba(42, 42, 42, 0.6) 50%, 
+      rgba(42, 42, 42, 0.8) 100%);
+  }
+}

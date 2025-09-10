@@ -1,0 +1,23 @@
+{
+  "name": "admin-api-adapter",
+  "version": "1.0.0",
+  "description": "管理端REST API到云函数的适配器",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^3.13.0",
+    "axios": "^1.11.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cloudbase",
+    "admin",
+    "api",
+    "adapter"
+  ],
+  "author": "System",
+  "license": "MIT"
+}

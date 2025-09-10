@@ -1,0 +1,58 @@
+{
+  "name": "hanfu-ai-platform",
+  "version": "1.0.0",
+  "description": "汉服AI智能平台 - 基于腾讯云开发的AI试穿、焕活、生成平台",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:user\" \"npm run dev:admin\"",
+    "dev:user": "cd hanfu-ai-platform && npm run dev",
+    "dev:admin": "cd hanfu-admin-platform && npm run dev",
+    "build": "npm run build:user && npm run build:admin",
+    "build:user": "cd hanfu-ai-platform && npm run build",
+    "build:admin": "cd hanfu-admin-platform && npm run build",
+    "install:all": "npm install && cd hanfu-ai-platform && npm install && cd ../hanfu-admin-platform && npm install",
+    "deploy:functions": "tcb fn deploy auth && tcb fn deploy ai-service && tcb fn deploy payment && tcb fn deploy admin-api",
+    "deploy:hosting": "npm run build && tcb hosting deploy hanfu-ai-platform/dist -e $TCB_ENV_ID",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint . --ext .js,.vue,.ts",
+    "format": "prettier --write .",
+    "release": "standard-version",
+    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/hanfu-ai-platform.git"
+  },
+  "keywords": [
+    "hanfu",
+    "ai",
+    "cloudbase",
+    "vue3",
+    "tencent-cloud",
+    "ai-tryon",
+    "ai-enhance",
+    "ai-generate"
+  ],
+  "author": "Hanfu AI Platform Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-username/hanfu-ai-platform/issues"
+  },
+  "homepage": "https://github.com/your-username/hanfu-ai-platform#readme",
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "prettier": "^3.0.0",
+    "standard-version": "^9.5.0",
+    "conventional-changelog-cli": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
