@@ -199,11 +199,7 @@ npm run dev
 }
 ```
 
-### 管理员账号
 
-- **用户名**: admin
-- **密码**: admin123
-- **权限**: 超级管理员
 
 ## 📱 API接口
 
@@ -392,16 +388,16 @@ npm run dev --verbose
 
 ## 👥 团队
 
-- **项目负责人**: [Your Name]
-- **前端开发**: [Frontend Developer]
-- **后端开发**: [Backend Developer]
+- **项目负责人**: [Junjie Zhong]
+- **前端开发**: [Junjie Zhong]
+- **后端开发**: [Junjie Zhong]
 - **UI设计**: [UI Designer]
 
 ## 📞 联系我们
 
-- **项目地址**: https://github.com/your-username/hanfu-ai-platform
-- **问题反馈**: https://github.com/your-username/hanfu-ai-platform/issues
-- **邮箱**: your-email@example.com
+- **项目地址**: https://github.com/zjj0619/hanyun
+- **问题反馈**: https://github.com/zjj0619/hanyun/issues
+- **邮箱**: 2579709509@qq.com
 
 ## 🙏 致谢
 
